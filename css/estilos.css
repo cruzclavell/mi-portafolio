@@ -54,8 +54,8 @@ a {
     text-decoration: none;
 }
 
-a:hover {
-    text-decoration: underline;
+header nav a:hover {
+    border-bottom-color: #fff;
 }
 
 .destacado {
@@ -65,6 +65,7 @@ header {
     display: grid;
     grid-template-columns: auto auto;
     justify-content: space-between;
+    align-items: center;
     padding: 1rem 5%;
     background: var(--primario);
     border-radius: 10px 10px 0px 0px;
@@ -83,9 +84,15 @@ nav ul {
     padding: 0;
 }
 nav a { 
-    color: #FFFFFF; 
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--acento2);
+    text-decoration: none;
+    padding: 0.4rem 0.2rem;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
 }
-
 
 footer {
     background-color:var(--primario);
@@ -105,24 +112,6 @@ footer a{
     color: var(--acento2);
 }
 
-hr{
-    background-color: black;
-    border: solid #000000;
-}
-
-table {
-    border: 4px solid black;
-}
-
-main table {
-    width: 80%;
-    margin: 0 auto;
-}
-
-main table td, main table th {
-    border: 1px solid black;
-}
-
 main{
     margin-top: 20px;
 }
@@ -131,8 +120,8 @@ main{
     width: 95%;
     margin: 0 auto; /* centrado horizontal */
     display: grid;
-    grid-template-columns: 220px 1fr;
-    column-gap: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, auto));
+    column-gap: 1.5rem
 }
 
 .tarjeta{
@@ -143,8 +132,6 @@ main{
     margin-bottom: 1.5rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     margin-top: 2rem;
-    display: grid;
-    
 }
 
 .boton {
@@ -163,6 +150,8 @@ p{
     margin-bottom: 1.5rem;
 }
 
+
+
 .botones{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -179,6 +168,7 @@ p{
     display: grid;
     align-items: center;
     grid-template-columns: 400px 1fr;
+    gap: 1.5rem;
 }
 
 .habilidades ul {
@@ -225,7 +215,7 @@ aside {
     width: 95%;
     margin: 0 auto; /* centrado horizontal */
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 25px;
 }
 
@@ -238,4 +228,41 @@ aside {
     width: 20%;
     margin: 0 auto; /* centrado horizontal */
     width: 95%;
+    display: grid;
+}
+
+.formulariosv {
+    display: grid;
+    max-width: 800px;
+    align-items: center;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.infoper{
+    font-weight: bold;
+}
+
+@media (max-width: 1200px) {
+    header {
+        grid-template-columns: 1fr;   /* todo apilado en una columna */
+        justify-items: center;
+        text-align: center;
+    }
+
+    .sobremi {
+        grid-template-columns: auto;   /* una columna: imagen arriba, texto abajo */
+        justify-items: center;
+    }
+
+    footer {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .proyectos{
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
 }
